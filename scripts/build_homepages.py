@@ -112,6 +112,8 @@ def render_homepages(landing, comparison_metric):
             page=page.replace('DATACRITUS / GREECE /','DATACRITUS / ΕΛΛΑΔΑ /').replace('All indicator guides in English','Οδηγοί στα αγγλικά')
             page=page.replace('GREECE · DEMOCRACY','ΕΛΛΑΔΑ · ΔΗΜΟΚΡΑΤΙΑ').replace('ILO modelled estimate via World Bank','Μοντελοποιημένη εκτίμηση ILO μέσω Παγκόσμιας Τράπεζας')
             page=re.sub(r'(<b>)(\d+)\.(\d+)(%</b>)',r'\1\2,\3\4',page)
+        challenge = '<a style="display:block;text-align:center;padding:18px 12px;background:#ffd166;color:#073b4c;font-weight:800" href="/el/pulse/">Πόσο καλά γνωρίζεις την Ελλάδα; · 10 ερωτήσεις →</a>' if lang == 'el' else '<a style="display:block;text-align:center;padding:18px 12px;background:#ffd166;color:#073b4c;font-weight:800" href="/en/pulse/">How well do you know Greece? · 10 questions →</a>'
+        page=page.replace('</main>', '</main>\n'+challenge, 1)
         target=ROOT/lang/'index.html'
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(page,encoding='utf-8')
