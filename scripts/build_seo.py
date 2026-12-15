@@ -216,6 +216,7 @@ def build():
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(document(lang,c['hub'],c['hubintro'],path,page_path('el' if lang=='en' else 'en'),body,{'@context':'https://schema.org','@type':'CollectionPage','name':c['hub'],'url':public_url(path),'inLanguage':lang}),encoding='utf-8')
         urls.append(path)
+    urls.extend(["/el/pulse/", "/en/pulse/"])
     for english, filename in [(False, 'sitemap.xml'), (True, 'sitemap-en.xml')]:
         locs = [public_url(path) for path in urls if path.startswith('/en/') == english]
         sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
